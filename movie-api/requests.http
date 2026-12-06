@@ -222,3 +222,101 @@ Content-Type: application/json
 {
   "genre": "Sci-Fi"
 }
+
+
+### Week 6 - Register a new user
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{
+  "email": "student.week6@example.com",
+  "password": "MovieApiTest123!"
+}
+
+
+### Login
+# @name login
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+  "email": "student.week6@example.com",
+  "password": "MovieApiTest123!"
+}
+
+### Read token from login response
+@token = {{login.response.body.$.token}}
+
+### Create movie with authentication
+POST http://localhost:3001/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "The Dark Knight",
+  "director": "Christopher Nolan",
+  "year": 2008
+}
+### Week 6 - POST without authentication
+POST http://localhost:3001/movies
+Content-Type: application/json
+
+{
+  "title": "The Dark Knight",
+  "director": "Christopher Nolan",
+  "year": 2008
+}
+
+
+### Week 6 - Create movie with authentication
+POST http://localhost:3001/movies
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "The Dark Knight",
+  "director": "Christopher Nolan",
+  "year": 2008
+}
+
+### Register duplicate user
+POST http://localhost:3001/auth/register
+Content-Type: application/json
+
+{
+  "email": "student.week6@example.com",
+  "password": "MovieApiTest123!"
+}
+
+### Login with incorrect password
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+  "email": "student.week6@example.com",
+  "password": "WrongPassword123!"
+}
+
+### Get all movies without authentication
+GET http://localhost:3001/movies
+
+### Delete movie using normal user token
+DELETE http://localhost:3001/movies/10
+Authorization: Bearer {{token}}
+
+### Login as admin
+# @name loginAdmin
+POST http://localhost:3001/auth/login
+Content-Type: application/json
+
+{
+  "email": "student.week6@example.com",
+  "password": "MovieApiTest123!"
+}
+
+### Extract admin token
+@adminToken = {{loginAdmin.response.body.$.token}}
+
+### Delete movie using admin token
+DELETE http://localhost:3001/movies/10
+Authorization: Bearer {{adminToken}}

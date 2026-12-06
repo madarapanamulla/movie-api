@@ -7,6 +7,7 @@ import pool from "./config/db.js";
 import movieRouter from "./routes/movies.js";
 import notFoundHandler from "./middleware/notFoundHandler.js";
 import errorHandler from "./middleware/errorHandler.js";
+import authRouter from "./routes/auth.js";
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -17,6 +18,7 @@ app.use(morgan("dev"));
 
 // Movie routes
 app.use("/movies", movieRouter);
+app.use("/auth", authRouter);
 
 // Database health check
 app.get("/health/database", async (req, res, next) => {
